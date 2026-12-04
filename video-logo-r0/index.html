@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Roteiro 2 — Sua logo vale R$ 0</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.ttf);font-weight:800}
+@font-face{font-family:"Archivo";src:url(fonts/archivo500.ttf);font-weight:500}
+@font-face{font-family:"Archivo";src:url(fonts/archivo700.ttf);font-weight:700}
+:root{--cream:#FAF3E7;--sand:#F1E6D2;--ink:#17130C;--accent:#E4570B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Archivo",sans-serif;color:var(--ink)}
+.layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.bgfill{position:absolute;inset:0}
+.abs{position:absolute}
+.disp{font-family:"Bricolage",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1}
+.center{display:flex;align-items:center;justify-content:center}
+/* caption pill */
+#cap{position:absolute;left:70px;right:70px;top:1330px;text-align:center;opacity:0}
+#cap span{display:inline-block;background:var(--ink);color:var(--cream);font:800 54px/1.18 "Bricolage",sans-serif;letter-spacing:-.01em;padding:26px 40px;border-radius:28px}
+#cap em{font-style:normal;color:#FF8A4A}
+#cap.light span{background:var(--cream);color:var(--ink)}
+#cap.light em{color:var(--accent)}
+.chip{opacity:0;font:800 50px/1 "Bricolage",sans-serif;padding:20px 34px;border-radius:999px;background:var(--accent);color:#fff;white-space:nowrap}
+.tag{position:absolute;left:0;right:0;text-align:center;font:700 34px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.tile{position:absolute;width:360px;height:360px;border-radius:36px;overflow:hidden;opacity:0;box-shadow:0 14px 40px rgba(23,19,12,.18)}
+.tile svg{display:block;width:360px;height:360px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ATO 1: gancho + logo sozinha (0–10s) -->
+  <div class="layer" id="L1">
+    <div class="bgfill" style="background:#fff"></div>
+    <div class="abs" id="logoSolo" style="left:240px;top:640px;width:600px;height:390px"></div>
+    <div class="abs disp" id="hook" style="left:0;right:0;top:250px;text-align:center;font-size:170px;line-height:.98"></div>
+  </div>
+
+  <!-- ATO 2: aplicações (10–30s) -->
+  <div class="layer" id="L2">
+    <div class="bgfill" style="background:var(--sand)"></div>
+    <div class="abs disp" id="sceneNum" style="left:0;right:0;top:150px;text-align:center;font-size:44px;color:var(--accent);letter-spacing:.18em"></div>
+    <div class="abs disp" id="sceneName" style="left:0;right:0;top:215px;text-align:center;font-size:104px"></div>
+    <div class="abs" id="sceneArt" style="left:90px;top:400px;width:900px;height:900px"></div>
+    <div class="abs" id="dots" style="left:0;right:0;top:1250px;text-align:center"></div>
+  </div>
+
+  <!-- ATO 3: sistema (30–42s) -->
+  <div class="layer" id="L3">
+    <div class="bgfill" style="background:var(--cream)"></div>
+    <div class="tag" style="top:105px;color:var(--ink)">aurora · sistema de marca</div>
+    <div id="tiles"></div>
+    <div style="position:absolute;left:0;right:0;top:1570px;display:flex;justify-content:center;gap:18px">
+    <div class="chip" id="chip0">nome</div>
+    <div class="chip" id="chip1">cor</div>
+    <div class="chip" id="chip2">história</div>
+    <div class="chip" id="chip3">repetição</div>
+    </div>
+  </div>
+
+  <!-- ATO 4: pergunta + CTA (42–50s) -->
+  <div class="layer" id="L4">
+    <div class="bgfill" style="background:var(--ink)"></div>
+    <div class="abs" id="logoEnd" style="left:340px;top:150px;width:400px;height:260px"></div>
+    <div class="abs disp" id="q" style="left:80px;right:80px;top:560px;text-align:center;font-size:104px;line-height:1.04;color:var(--cream)"></div>
+    <div class="abs" id="cta" style="left:0;right:0;top:1180px;text-align:center">
+      <div class="disp" style="display:inline-block;background:var(--accent);color:#fff;font-size:76px;padding:30px 56px;border-radius:30px">Comente <span style="text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px">MARCA</span></div>
+      <div style="margin-top:34px;font:500 38px/1.35 'Archivo';color:#C9BBA3">que eu te mando o checklist<br>de uma identidade completa</div>
+      <div class="disp" style="margin-top:56px;font-size:46px;color:var(--cream)">@isaacmendess__</div>
+    </div>
+  </div>
+
+  <div id="cap"><span></span></div>
+</div>
+
+<script>
+/* ============ helpers ============ */
+const C={cream:'#FAF3E7',sand:'#F1E6D2',ink:'#17130C',accent:'#E4570B',kraft:'#D6A978'};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const easeOut=x=>1-Math.pow(1-x,3);
+const easeInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const backOut=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+
+/* ============ logo / marca (fictícia: Aurora Padaria) ============ */
+function markG(cx,cy,s,fill){
+  // sol nascente: semicírculo + 5 raios + linha do horizonte
+  let g=`<g transform="translate(${cx},${cy}) scale(${s})" fill="${fill}" stroke="${fill}">`;
+  g+=`<path d="M-70 0 A70 70 0 0 1 70 0 Z" stroke="none"/>`;
+  [20,55,90,125,160].forEach(a=>{const r=a*Math.PI/180;
+    g+=`<line x1="${(Math.cos(r)*92).toFixed(1)}" y1="${(-Math.sin(r)*92).toFixed(1)}" x2="${(Math.cos(r)*122).toFixed(1)}" y2="${(-Math.sin(r)*122).toFixed(1)}" stroke-width="9" stroke-linecap="round"/>`});
+  g+=`<line x1="-120" y1="14" x2="120" y2="14" stroke-width="7" stroke-linecap="round"/></g>`;
+  return g;
+}
+// logo completa em viewBox 400x260
+function logoG(x,y,s,sun,ink,tag){
+  return `<g transform="translate(${x},${y}) scale(${s})">${markG(200,120,.92,sun)}
+  <text x="200" y="212" text-anchor="middle" font-family="Bricolage" font-weight="800" font-size="84" letter-spacing="-2" fill="${ink}">aurora</text>
+  <text x="200" y="248" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="18" letter-spacing="7" fill="${tag}">PADARIA ARTESANAL</text></g>`;
+}
+function logoSVG(sun,ink,tag,w,h){
+  return `<svg viewBox="0 0 400 260" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${logoG(0,0,1,sun,ink,tag)}</svg>`;
+}
+
+/* ============ cenas de aplicação (viewBox 900x900) ============ */
+const svgWrap=(inner,bg)=>`<svg viewBox="0 0 900 900" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${bg?`<rect width="900" height="900" fill="${bg}"/>`:''}${inner}</svg>`;
+
+function sceneFachada(bg){
+  let s='';
+  s+=`<rect y="780" width="900" height="120" fill="#CDBFA6"/>`;
+  s+=`<rect x="60" y="110" width="780" height="670" fill="#2A2318"/>`;
+  s+=`<rect x="130" y="140" width="640" height="200" rx="18" fill="${C.accent}"/>`;
+  s+=logoG(450-124.5,152,.62,C.cream,C.cream,C.cream);
+  // toldo
+  const n=12,w=660/n;
+  for(let i=0;i<n;i++) s+=`<rect x="${120+i*w}" y="360" width="${w}" height="74" fill="${i%2?C.cream:C.accent}"/>`;
+  for(let i=0;i<n;i++) s+=`<circle cx="${120+i*w+w/2}" cy="434" r="${w/2}" fill="${i%2?C.cream:C.accent}"/>`;
+  // vitrine
+  s+=`<rect x="130" y="500" width="380" height="250" rx="12" fill="#FFE6BD"/>`;
+  s+=`<rect x="130" y="600" width="380" height="8" fill="#B88A55"/><rect x="130" y="690" width="380" height="8" fill="#B88A55"/>`;
+  [[170,574],[240,574],[310,574],[385,574],[455,574]].forEach(([x,y],i)=>s+=`<ellipse cx="${x}" cy="${y}" rx="30" ry="22" fill="${i%2?'#C98842':'#D9A15A'}"/>`);
+  [[180,664],[270,664],[360,664],[450,664]].forEach(([x,y])=>s+=`<rect x="${x-34}" y="${y-18}" width="68" height="22" rx="11" fill="#C98842" transform="rotate(-6 ${x} ${y})"/>`);
+  [[190,742],[290,742],[390,742]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="26" fill="#E8B77A"/><circle cx="${x}" cy="${y}" r="9" fill="#FFE6BD"/>`);
+  // porta
+  s+=`<rect x="560" y="500" width="210" height="280" rx="10" fill="${C.cream}"/>`;
+  s+=`<rect x="582" y="524" width="166" height="170" rx="6" fill="#FFE6BD"/>`;
+  s+=`<rect x="618" y="716" width="94" height="38" rx="8" fill="${C.accent}"/><text x="665" y="743" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="22" letter-spacing="3" fill="#fff">ABERTO</text>`;
+  s+=`<circle cx="746" cy="650" r="9" fill="${C.ink}"/>`;
+  return svgWrap(s,bg);
+}
+function sceneSacola(bg){
+  let s='';
+  s+=`<ellipse cx="450" cy="830" rx="290" ry="30" fill="rgba(23,19,12,.14)"/>`;
+  // pães saindo
+  s+=`<rect x="300" y="170" width="120" height="260" rx="60" fill="#C98842" transform="rotate(-14 360 300)"/>`;
+  s+=`<rect x="470" y="190" width="120" height="250" rx="60" fill="#D9A15A" transform="rotate(12 530 310)"/>`;
+  [0,1,2].forEach(i=>s+=`<line x1="${322+i*16}" y1="${220+i*6}" x2="${332+i*16}" y2="${300+i*6}" stroke="#A66C2E" stroke-width="6" stroke-linecap="round" transform="rotate(-14 360 300)"/>`);
+  // corpo
+  s+=`<path d="M205 330 L695 330 L720 810 L180 810 Z" fill="${C.kraft}"/>`;
+  s+=`<path d="M695 330 L760 360 L790 800 L720 810 Z" fill="#B98C5C"/>`;
+  s+=`<path d="M205 330 L695 330 L760 360 L270 360 Z" fill="#E4C298"/>`;
+  s+=`<path d="M330 345 C330 160 570 160 570 345" fill="none" stroke="${C.ink}" stroke-width="9" stroke-linecap="round" opacity=".0"/>`;
+  s+=logoG(450-175,470,.875,C.accent,C.ink,C.ink);
+  s+=`<text x="450" y="760" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="22" letter-spacing="6" fill="${C.ink}" opacity=".7">FEITO TODO DIA, DO ZERO</text>`;
+  return svgWrap(s,bg);
+}
+function sceneUniforme(bg){
+  let s='';
+  s+=`<path d="M340 330 Q450 170 560 330" fill="none" stroke="${C.ink}" stroke-width="16"/>`;
+  s+=`<path d="M200 880 L200 380 Q200 300 300 270 L380 240 Q450 300 520 240 L600 270 Q700 300 700 380 L700 880 Z" fill="#fff" stroke="#E3DACA" stroke-width="4"/>`;
+  s+=`<path d="M340 330 L560 330 L585 540 L650 880 L250 880 L315 540 Z" fill="${C.ink}"/>`;
+  s+=`<path d="M340 330 Q450 170 560 330 L545 330 Q450 210 355 330 Z" fill="${C.ink}"/>`;
+  s+=logoG(450-105,350,.525,C.accent,C.cream,C.cream);
+  s+=`<rect x="365" y="690" width="170" height="120" rx="12" fill="none" stroke="${C.accent}" stroke-width="6"/>`;
+  s+=`<rect x="630" y="800" width="30" height="80" fill="${C.ink}"/>`;
+  s+=`<text x="450" y="760" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="20" letter-spacing="5" fill="${C.cream}" opacity=".0">.</text>`;
+  return svgWrap(s,bg);
+}
+let _fid=0;
+function sceneCartao(bg){
+  const fid="sh"+(_fid++);
+  let s=`<defs><filter id="${fid}" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter></defs>`;
+  s+=`<g transform="rotate(-7 450 300)" filter="url(#${fid})"><rect x="150" y="130" width="600" height="340" rx="22" fill="${C.accent}"/>${logoG(450-150,150,.75,C.cream,C.cream,C.cream)}</g>`;
+  s+=`<g transform="rotate(6 450 640)" filter="url(#${fid})"><rect x="150" y="470" width="600" height="340" rx="22" fill="${C.cream}"/>
+    <rect x="150" y="470" width="18" height="340" fill="${C.accent}"/>
+    <text x="210" y="580" font-family="Bricolage" font-weight="800" font-size="50" fill="${C.ink}">Marina Souza</text>
+    <text x="210" y="620" font-family="Archivo" font-weight="700" font-size="22" letter-spacing="4" fill="${C.accent}">PADEIRA-CHEFE</text>
+    <text x="210" y="705" font-family="Archivo" font-weight="500" font-size="28" fill="${C.ink}">@aurora.padaria</text>
+    <text x="210" y="745" font-family="Archivo" font-weight="500" font-size="28" fill="${C.ink}">Rua das Flores, 120</text>
+    ${markG(660,570,.38,C.accent)}</g>`;
+  return svgWrap(s,bg);
+}
+function scenePerfil(bg){
+  let s='';
+  s+=`<rect x="200" y="20" width="500" height="860" rx="62" fill="${C.ink}"/>`;
+  s+=`<rect x="216" y="36" width="468" height="828" rx="48" fill="#fff"/>`;
+  s+=`<rect x="385" y="52" width="130" height="30" rx="15" fill="${C.ink}"/>`;
+  s+=`<text x="450" y="130" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="26" fill="${C.ink}">aurora.padaria</text>`;
+  s+=`<circle cx="300" cy="220" r="52" fill="${C.accent}"/>${markG(300,236,.34,C.cream)}`;
+  [['128','posts',420],['2,4 mil','seguidores',520],['312','seguindo',620]].forEach(([a,b,x])=>s+=`<text x="${x}" y="215" text-anchor="middle" font-family="Bricolage" font-weight="800" font-size="27" fill="${C.ink}">${a}</text><text x="${x}" y="242" text-anchor="middle" font-family="Archivo" font-weight="500" font-size="17" fill="#7A6F5C">${b}</text>`);
+  s+=`<text x="248" y="310" font-family="Archivo" font-weight="700" font-size="22" fill="${C.ink}">Aurora Padaria Artesanal</text>`;
+  s+=`<text x="248" y="342" font-family="Archivo" font-weight="500" font-size="20" fill="#4A4234">Pão feito todo dia, do zero.</text>`;
+  s+=`<text x="248" y="370" font-family="Archivo" font-weight="500" font-size="20" fill="#4A4234">Rua das Flores, 120</text>`;
+  s+=`<rect x="248" y="396" width="404" height="46" rx="10" fill="${C.accent}"/><text x="450" y="427" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="21" fill="#fff">Fazer encomenda</text>`;
+  // grid
+  const cols=[[C.accent,C.cream],[C.ink,C.accent],[C.cream,C.ink],[C.ink,C.cream],[C.accent,C.ink],[C.kraft,C.ink]];
+  cols.forEach(([bgc,fg],i)=>{const x=222+(i%3)*152,y=470+Math.floor(i/3)*152;
+    s+=`<rect x="${x}" y="${y}" width="148" height="148" fill="${bgc}"/>`;
+    s+= i%2? markG(x+74,y+90,.45,fg): `<text x="${x+74}" y="${y+86}" text-anchor="middle" font-family="Bricolage" font-weight="800" font-size="34" fill="${fg}">aurora</text>`;});
+  return svgWrap(s,bg);
+}
+const SCENES=[
+  {name:'Fachada',fn:sceneFachada,bg:'#F1E6D2'},
+  {name:'Embalagem',fn:sceneSacola,bg:'#F1E6D2'},
+  {name:'Uniforme',fn:sceneUniforme,bg:'#F1E6D2'},
+  {name:'Cartão',fn:sceneCartao,bg:'#17130C'},
+  {name:'Instagram',fn:scenePerfil,bg:'#F1E6D2'},
+];
+
+/* ============ legendas ============ */
+const CAPS=[
+  [3.0,5.0,'Não porque ela é <em>feia</em>.'],
+  [5.0,7.6,'Porque, sozinha, ela <em>não significa nada</em> pra quem vê.'],
+  [7.6,10.0,'Um desenho bonito <em>sem história</em> é só um desenho bonito.'],
+  [10.2,14.0,'Agora olha o que acontece quando cada ponto de contato <em>conta a mesma história</em>.'],
+  [14.4,29.8,'Mesma marca. <em>Mesma história.</em>'],
+  [30.3,33.6,'Não é a logo que vende.'],
+  [33.6,42.0,'É o que você constrói <em>ao redor dela</em>:'],
+];
+
+/* ============ montagem estática ============ */
+$('logoSolo').innerHTML=logoSVG(C.accent,C.ink,'#7A6F5C',600,390);
+$('logoEnd').innerHTML=logoSVG(C.accent,C.cream,'#C9BBA3',400,260);
+$('sceneArt').innerHTML='';
+// 5 divs de cena (pré-renderizadas)
+SCENES.forEach((sc,i)=>{const d=document.createElement('div');d.className='abs';d.id='sc'+i;d.style.cssText='left:0;top:0;width:900px;height:900px;opacity:0;border-radius:40px;overflow:hidden';d.innerHTML=sc.fn(sc.bg);$('sceneArt').appendChild(d);});
+$('dots').innerHTML=SCENES.map((_,i)=>`<span id="dot${i}" style="display:inline-block;width:18px;height:18px;border-radius:50%;margin:0 9px;background:#CFC2A8"></span>`).join('');
+// mosaico
+const TILE_ORDER=[[0,170,180],[1,550,180],[2,170,560],['logo',550,560],[3,170,940],[4,550,940]];
+TILE_ORDER.forEach(([k,x,y],i)=>{const d=document.createElement('div');d.className='tile';d.id='tile'+i;d.style.left=x+'px';d.style.top=y+'px';
+  d.innerHTML = k==='logo' ? `<svg viewBox="0 0 400 400" width="360" height="360"><rect width="400" height="400" fill="${C.accent}"/>${logoG(0,70,1,C.cream,C.cream,C.cream)}</svg>` : SCENES[k].fn(SCENES[k].bg);
+  $('tiles').appendChild(d);});
+
+/* ============ render(t) ============ */
+function layer(id,t,a,b,fin=.0,fout=.0){ // visível entre a e b
+  const el=$(id);let o=0;
+  if(t>=a&&t<b){o=1;if(fin>0)o=Math.min(o,seg(t,a,a+fin));if(fout>0)o=Math.min(o,1-seg(t,b-fout,b));}
+  el.style.opacity=o;el.style.display=o>0?'block':'none';return o;
+}
+function render(t){
+  /* camadas */
+  layer('L1',t,0,10.01);
+  layer('L2',t,10,30.01);
+  layer('L3',t,30,42.01);
+  layer('L4',t,42,50.01);
+
+  /* ---- ATO 1 ---- */
+  if(t<10.1){
+    // gancho palavra por palavra
+    const words=[['Sua',0.30],['logo',0.65],['vale',1.00],['R$ 0.',1.40]];
+    const hookOut=1-seg(t,2.7,3.1);
+    $('hook').innerHTML=words.map(([w,ts],i)=>{
+      const p=backOut(seg(t,ts,ts+.35));const acc=i===3;
+      return `<span style="display:inline-block;margin:0 .13em;opacity:${seg(t,ts,ts+.15)};transform:scale(${.55+.45*p}) translateY(${(1-p)*30}px);color:${acc?C.accent:C.ink}">${w}</span>${i===1?'<br>':''}`;}).join('');
+    $('hook').style.opacity=hookOut;
+    // logo solo: aparece pequena, depois zoom lento
+    const lo=seg(t,0.1,0.8);
+    const zoom=1+0.55*easeInOut(seg(t,3.0,10));
+    const ty=-90*easeInOut(seg(t,2.8,3.8)); // sobe um pouco após o gancho sair
+    const shake= t>2.0&&t<2.55 ? 0 : 0;
+    $('logoSolo').style.opacity=lo;
+    const baseScale= t<2.8? 0.9+0.1*easeOut(seg(t,0,1)) : 1;
+    $('logoSolo').style.transform=`translateY(${ty+ (t<3? 380*(1-easeInOut(seg(t,0,1))) *0:0)}px) scale(${baseScale*zoom})`;
+    $('logoSolo').style.top = (t<3? 900 : 700)+'px';
+    if(t>=2.8&&t<3.8){$('logoSolo').style.top=(900-200*easeInOut(seg(t,2.8,3.8)))+'px';$('logoSolo').style.transform=`scale(${baseScale*zoom})`;}
+    else if(t>=3.8){$('logoSolo').style.top='700px';$('logoSolo').style.transform=`scale(${zoom})`;}
+  }
+
+  /* ---- ATO 2 ---- */
+  if(t>=9.9&&t<30.1){
+    const t0=10,per=4;
+    const i=clamp(Math.floor((t-t0)/per),0,4);
+    const lt=Math.max(0,t-t0-i*per); // tempo local 0..4
+    SCENES.forEach((sc,k)=>{
+      const el=$('sc'+k);
+      if(k!==i){el.style.opacity=0;return;}
+      const inn=easeOut(seg(lt,0,.5)),out=seg(lt,per-.3,per);
+      const kk=k===4?0:1; // última não sai (corte p/ ato 3)
+      const op=inn*(1-out*kk);
+      const push=1+.05*seg(lt,0,per);
+      el.style.opacity=op;
+      el.style.transform=`translateX(${(1-inn)*160 - out*kk*140}px) scale(${push})`;
+    });
+    $('sceneNum').textContent='0'+(i+1)+' / 05';
+    $('sceneName').textContent=SCENES[i].name;
+    const hdr=easeOut(seg(lt,0,.4));
+    $('sceneName').style.opacity=hdr;$('sceneNum').style.opacity=hdr;
+    $('sceneName').style.transform=`translateY(${(1-hdr)*30}px)`;
+    SCENES.forEach((_,k)=>{$('dot'+k).style.background=k===i?C.accent:'#CFC2A8';$('dot'+k).style.transform=k===i?'scale(1.4)':'scale(1)'});
+    // L2 sai no fim (fade rápido)
+    $('L2').style.opacity=Math.min(layer('L2',t,10,30.01), 1);
+  }
+
+  /* ---- ATO 3 ---- */
+  if(t>=29.9&&t<42.1){
+    TILE_ORDER.forEach((_,k)=>{
+      const el=$('tile'+k);const ts=30.1+k*.28;
+      const p=backOut(seg(t,ts,ts+.55));const o=seg(t,ts,ts+.25);
+      let sc=.6+.4*p;
+      if(k===3){ // logo pulsa
+        sc*=1+.05*Math.sin(clamp((t-32.4)/1.6)*Math.PI);
+      }
+      el.style.opacity=o;el.style.transform=`scale(${sc})`;
+    });
+    const chipT=[36.0,37.4,38.8,40.2];
+    chipT.forEach((ts,k)=>{
+      const el=$('chip'+k);const p=backOut(seg(t,ts,ts+.4));
+      el.style.opacity=seg(t,ts,ts+.15);el.style.transform=`scale(${.6+.4*p}) translateY(${(1-p)*30}px)`;
+      el.style.background = (t>=ts&&t<ts+1.4)? C.accent : C.ink;
+    });
+  }
+
+  /* ---- ATO 4 ---- */
+  if(t>=41.9){
+    const lo=easeOut(seg(t,42.1,42.8));
+    $('logoEnd').style.opacity=lo;$('logoEnd').style.transform=`scale(${.85+.15*lo})`;
+    const qWords='Sua marca hoje é uma logo solta ou um sistema?'.split(' ');
+    $('q').innerHTML=qWords.map((w,i)=>{const ts=42.9+i*.22;const p=backOut(seg(t,ts,ts+.35));
+      const acc=(w==='logo'||w==='solta'||w==='sistema?');
+      return `<span style="display:inline-block;margin:0 .12em;opacity:${seg(t,ts,ts+.12)};transform:translateY(${(1-p)*40}px);color:${w==='sistema?'?C.accent:C.cream}">${w}</span>`}).join(' ');
+    const c=backOut(seg(t,45.4,45.9));
+    $('cta').style.opacity=seg(t,45.4,45.7);$('cta').style.transform=`translateY(${(1-c)*50}px)`;
+    // fade-out final
+    const fo=1-seg(t,49.5,50);$('L4').style.opacity=fo;
+  }
+
+  /* ---- legenda ---- */
+  const cap=$('cap'),sp=cap.firstChild;let cur=null;
+  for(const c of CAPS){if(t>=c[0]&&t<c[1]){cur=c;break;}}
+  if(cur){
+    const o=Math.min(seg(t,cur[0],cur[0]+.25),1-seg(t,cur[1]-.2,cur[1]));
+    if(sp.dataset.k!==cur[2]){sp.innerHTML=cur[2];sp.dataset.k=cur[2];}
+    cap.style.opacity=o;cap.style.transform=`translateY(${(1-easeOut(seg(t,cur[0],cur[0]+.3)))*24}px)`;
+    
+  } else cap.style.opacity=0;
+}
+window.render=render;
+render(0);
+</script>
+</body>
+</html>
