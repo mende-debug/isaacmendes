@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Muse – vídeo</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{background:#000;width:1080px;height:1920px;overflow:hidden;font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;background:#0a0b1e;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+#prog{position:absolute;top:56px;left:60px;right:60px;display:flex;gap:6px}
+#prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;display:block}
+#prog b{display:block;height:100%;width:0;background:#fff}
+#kicker{position:absolute;top:100px;left:60px;right:60px;font-size:30px;font-weight:700;letter-spacing:.14em;opacity:.8}
+#body{position:absolute;top:210px;left:60px;right:60px;height:1130px}
+#cap{position:absolute;left:60px;right:60px;top:1400px;height:380px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:58px;line-height:1.22;font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#cap span{background:rgba(10,11,30,.55);padding:6px 16px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.h{font-size:96px;font-weight:900;line-height:1.02;letter-spacing:-.03em}
+.sub{font-size:48px;font-weight:600;opacity:.85;margin-top:24px}
+.card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:36px;padding:34px 40px;font-size:46px;font-weight:700;display:flex;align-items:center;gap:28px;backdrop-filter:blur(6px)}
+.card small{display:block;font-size:34px;font-weight:500;opacity:.7;margin-top:6px}
+.num{min-width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;background:var(--c,#7c5cff)}
+.chip{padding:30px 40px;border-radius:999px;font-size:48px;font-weight:800;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);display:inline-block}
+.stack{display:flex;flex-direction:column;gap:26px}
+.wrap{display:flex;flex-wrap:wrap;gap:26px}
+</style></head><body>
+<div id="stage"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+<div id="prog"></div><div id="kicker"></div><div id="body"></div><div id="cap"><span></span></div></div>
+<script src="scenes.js"></script>
+<script>
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const $=s=>document.querySelector(s);
+const starts=[];let T=0;SCENES.forEach(s=>{starts.push(T);T+=s.dur});
+const TOTAL=T;
+// legendas: tempo proporcional ao nº de caracteres (início ~0.3s, fim 0.4s antes do corte)
+function capTimes(s){const a=0.3,b=s.dur-0.4,tot=s.speech.reduce((n,x)=>n+x.length,0);let c=a;return s.speech.map(x=>{const d=(b-a)*x.length/tot;const r=[c,c+d];c+=d;return r})}
+SCENES.forEach(s=>s.cap=capTimes(s));
+$('#prog').innerHTML=SCENES.map(()=>'<i><b></b></i>').join('');
+const bars=[...document.querySelectorAll('#prog b')];
+const show=(t,at,dur=.6)=>ease((t-at)/dur);
+const pop=(t,at)=>{const e=show(t,at);return `opacity:${e};transform:translateY(${(1-e)*50}px) scale(${.96+.04*e})`};
+const pal=['#7c5cff','#2dd4ff','#ff5ca8'];
+function render(t){
+  t=Math.min(Math.max(t,0),TOTAL-0.001);
+  let i=starts.findIndex((s,k)=>t>=s&&(k==SCENES.length-1||t<starts[k+1]));const sc=SCENES[i],lt=t-starts[i];
+  const col=sc.color||'#7c5cff';
+  [['b1',0],['b2',2],['b3',4]].forEach(([id,o],k)=>{const e=$('#'+id);const a=t*.35+o;e.style.cssText=`width:900px;height:900px;background:${k==1?col:pal[k]};left:${300+Math.cos(a)*350-450}px;top:${500+Math.sin(a*1.2+k)*500+k*300-450}px`});
+  bars.forEach((b,k)=>b.style.width=(k<i?100:k>i?0:lt/sc.dur*100)+'%');
+  $('#kicker').textContent=String(i+1).padStart(2,'0')+' · '+sc.kicker;
+  let h='';
+  const head=(c)=>`<div class="h" style="${pop(lt,.1)};color:${c||'#fff'}">${sc.head}</div>`;
+  const M=sc.items||[];
+  switch(sc.type){
+  case 'hook':
+    h=`<div style="margin-top:200px"><div class="h" style="font-size:130px;${pop(lt,.2)}">${sc.head}</div><div class="h" style="font-size:84px;margin-top:50px;color:#2dd4ff;${pop(lt,2.4)}">${sc.sub}</div><div style="margin-top:70px;${pop(lt,4.4)}" class="card">💻 &nbsp;Trabalhando em segundo plano…<span style="margin-left:auto;opacity:${.5+.5*Math.sin(t*6)}">●</span></div></div>`;break;
+  case 'who':
+    h=`<div style="margin-top:20px">${head()}<div class="sub" style="${pop(lt,.8)}">${sc.sub}</div><div class="stack" style="margin-top:60px">${M.map((x,k)=>`<div class="card" style="${pop(lt,2+k*2.2)}"><div class="num">✓</div>${x}</div>`).join('')}</div></div>`;break;
+  case 'steps':
+    h=`${head()}<div class="stack" style="margin-top:50px">${M.map((x,k)=>`<div class="card" style="${pop(lt,.5+k*2.5)}"><div class="num">${k+1}</div>${x}</div>`).join('')}</div>`;break;
+  case 'cards':
+    h=`${head()}<div class="stack" style="margin-top:50px">${M.map((x,k)=>`<div class="card" style="${pop(lt,.8+k*3)};--c:${pal[k%3]}"><div class="num" style="--c:${pal[k%3]}">${k+1}</div><div>${x}<small>${sc.desc[k]}</small></div></div>`).join('')}</div>`;break;
+  case 'chips':
+    h=`${head()}<div class="wrap" style="margin-top:60px;--c:${col}">${M.map((x,k)=>`<div class="chip" style="${pop(lt,.8+k*(sc.dur-3)/M.length)}">${x}</div>`).join('')}</div>`;break;
+  case 'approval':
+    h=`${head()}<div class="card" style="margin-top:50px;${pop(lt,.8)}">🌐 &nbsp;Entra em sites · preenche formulários · finaliza compras</div>
+    <div class="card" style="margin-top:36px;flex-direction:column;align-items:stretch;gap:26px;border-color:#f59e0b;${pop(lt,5)}"><div style="font-size:40px">⚠️ Ação importante: <b>enviar e-mail</b></div><div style="display:flex;gap:24px"><div class="chip" style="--c:#22c55e;font-size:44px;flex:1;text-align:center">Aprovar</div><div class="chip" style="--c:#ef4444;font-size:44px;flex:1;text-align:center">Recusar</div></div></div>
+    <div class="h" style="font-size:70px;margin-top:60px;color:#fbbf24;${pop(lt,9)}">Nada importante sem você aprovar.</div>`;break;
+  case 'task':
+    h=`<div class="card" style="margin-top:10px;${pop(lt,.3)}">🗓️ &nbsp;<span>Tarefa agendada<small>Pesquisa semanal · segunda, 8h</small></span></div><div style="height:30px"></div>${head()}
+    <div class="stack" style="margin-top:44px">${M.map((x,k)=>`<div class="card" style="${pop(lt,5+k*1.8)}"><div class="num" style="--c:#22c55e">✓</div>${x}</div>`).join('')}</div>`;break;
+  case 'end':
+    h=`<div style="margin-top:80px;text-align:center">${`<div class="h" style="font-size:220px;${pop(lt,.2)}">${sc.head}</div>`}<div class="sub" style="font-size:60px;${pop(lt,1)}">${sc.sub}</div>
+    <div class="wrap" style="justify-content:center;margin-top:70px;--c:#7c5cff">${M.map((x,k)=>`<div class="chip" style="${pop(lt,2.5+k*1.4)}">${x}</div>`).join('')}</div>
+    <div class="card" style="margin-top:80px;justify-content:center;font-size:52px;background:#fff;color:#0a0b1e;${pop(lt,7.5)}">💬 O que você mandaria eu fazer primeiro?</div></div>`;break;
+  }
+  $('#body').innerHTML=h;
+  const ci=sc.cap.findIndex(([a,b])=>lt>=a&&lt<b);
+  $('#cap span').textContent=ci>=0?sc.speech[ci]:'';
+  $('#cap span').style.display=ci>=0?'inline':'none';
+}
+window.TOTAL=TOTAL;window.render=render;
+if(!location.search.includes('static')){const t0=performance.now();(function f(){render((performance.now()-t0)/1000%TOTAL);requestAnimationFrame(f)})()}
+else render(0);
+</script></body></html>

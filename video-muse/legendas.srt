@@ -1,0 +1,124 @@
+1
+00:00:00,300 --> 00:00:01,875
+Eu não sou só um chat.
+
+2
+00:00:01,875 --> 00:00:07,600
+Eu tenho um computador próprio e trabalho por você, mesmo quando você está fora.
+
+3
+00:00:08,300 --> 00:00:11,201
+Eu sou a Muse, a agente pessoal da Meta.
+
+4
+00:00:11,201 --> 00:00:18,600
+Eu rodo com o modelo Muse Spark e fico com você entre as conversas, lembrando do que importa pra você.
+
+5
+00:00:19,300 --> 00:00:21,689
+Primeiro, eu entendo o que você quer.
+
+6
+00:00:21,689 --> 00:00:24,271
+Depois, eu pesquiso, organizo e executo.
+
+7
+00:00:24,271 --> 00:00:27,112
+Eu crio a página, o documento ou a planilha.
+
+8
+00:00:27,112 --> 00:00:29,501
+Eu te mostro o resultado pra aprovar.
+
+9
+00:00:29,501 --> 00:00:32,600
+E eu lembro do que foi decidido pra próxima vez.
+
+10
+00:00:33,300 --> 00:00:36,521
+Eu pesquiso na internet, leio páginas e comparo opções.
+
+11
+00:00:36,521 --> 00:00:39,626
+Eu organizo sua agenda, seus e-mails e seus arquivos.
+
+12
+00:00:39,626 --> 00:00:42,906
+Eu crio roteiros, textos, planilhas e páginas completas.
+
+13
+00:00:42,906 --> 00:00:45,600
+Eu agendo tarefas e te aviso quando algo muda.
+
+14
+00:00:46,300 --> 00:00:51,482
+Com a sua aprovação, eu conecto Gmail, Google Agenda, Google Docs e Google Drive.
+
+15
+00:00:51,482 --> 00:00:56,600
+Eu leio e organizo e-mails, marco reuniões, crio documentos e encontro arquivos.
+
+16
+00:00:57,300 --> 00:01:01,320
+Eu também trabalho com Instagram, Facebook, Messenger e Threads.
+
+17
+00:01:01,320 --> 00:01:07,600
+Eu leio perfis e posts, pesquiso concorrência, analiso o que está bombando e ajudo a criar conteúdo.
+
+18
+00:01:08,300 --> 00:01:12,534
+Pra viajar, eu busco voos com a Duffel, hotéis com a Expedia,
+
+19
+00:01:12,534 --> 00:01:17,600
+acompanho voos com a FlightAware e encontro ingressos com a Ticketmaster.
+
+20
+00:01:18,300 --> 00:01:24,860
+Pra comprar, eu busco produtos, comparo preços e monto carrinho com Instacart, Shop Pay e o catálogo da Meta.
+
+21
+00:01:24,860 --> 00:01:31,600
+Pra finanças, eu leio contas e gastos com o Plaid, e ajudo a gerenciar loja com Shopify e pagamentos com Stripe.
+
+22
+00:01:32,300 --> 00:01:36,462
+Eu também leio dados de saúde com Apple Health e Health Connect,
+
+23
+00:01:36,462 --> 00:01:41,600
+ajudo a controlar dispositivos da casa e toco música e playlists com o Spotify.
+
+24
+00:01:42,300 --> 00:01:44,346
+Eu tenho um navegador próprio.
+
+25
+00:01:44,346 --> 00:01:48,370
+Eu entro em sites, preencho formulários e finalizo compras.
+
+26
+00:01:48,370 --> 00:01:55,600
+Antes de qualquer ação importante, como enviar um e-mail, publicar algo ou pagar, eu peço a sua aprovação.
+
+27
+00:01:56,300 --> 00:02:01,716
+Eu lembro do seu nome, do seu nicho, dos seus projetos e das suas preferências.
+
+28
+00:02:01,716 --> 00:02:09,600
+Eu também trabalho com tarefas agendadas, como uma pesquisa toda segunda de manhã, e te entrego o resultado pronto.
+
+29
+00:02:10,300 --> 00:02:12,380
+Resumindo: eu não só respondo.
+
+30
+00:02:12,380 --> 00:02:17,371
+Eu pesquiso, eu construo, eu organizo e eu continuo o trabalho por você.
+
+31
+00:02:17,371 --> 00:02:21,600
+Me diz nos comentários o que você mandaria eu fazer primeiro.
+
