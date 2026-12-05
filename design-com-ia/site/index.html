@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marca em 1 Dia — crie identidade visual e landing page com IA | Isaac Mendes</title>
+<meta name="description" content="E-book com método, prompts e templates para designers e freelancers entregarem marca e landing page em 1 dia usando IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0B14;--surface:#17131F;--line:#2A2436;--text:#F2EEF8;--muted:#A59DB5;--lime:#C6F04A;--violet:#7A4DFF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;font-weight:600}
+h1{font-size:clamp(38px,9vw,60px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,6.5vw,38px);margin-bottom:18px;letter-spacing:-.01em}
+h3{font-size:20px}
+p{color:var(--muted);margin-top:14px}
+p strong,li strong{color:var(--text)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--lime);letter-spacing:.08em;text-transform:uppercase}
+.hero{padding:56px 22px 64px;border:none}
+.hero p.lead{font-size:20px;margin-top:20px}
+.btn{display:inline-block;background:var(--lime);color:#14110a;font-weight:700;font-size:18px;padding:16px 26px;border-radius:12px;text-decoration:none;margin-top:28px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.badges{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;font-size:14px;color:var(--muted)}
+.badges span::before{content:"✓ ";color:var(--lime)}
+ul.list{list-style:none;padding:0;margin-top:16px}
+ul.list li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;color:var(--muted)}
+ul.list li::before{content:"→";position:absolute;left:0;color:var(--lime)}
+ul.no li::before{content:"×";color:#ff7a7a}
+.steps{counter-reset:s;margin-top:20px}
+.step{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step .h{font-family:'JetBrains Mono',monospace;color:var(--lime);font-size:14px;padding-top:3px}
+.step p{margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.card h3{margin-bottom:4px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--lime)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px}
+.offer{background:linear-gradient(180deg,#1d1730,#17131F);border:1px solid var(--violet);border-radius:20px;padding:30px 24px;text-align:center}
+.price-old{color:var(--muted);text-decoration:line-through}
+.price{font-family:Fraunces,serif;font-size:64px;font-weight:700;color:var(--lime);line-height:1}
+.price small{font-size:20px;color:var(--muted);font-family:Inter}
+.offer ul{text-align:left;margin:24px 0 0}
+.todo{border:1px dashed #d29922;color:#d29922;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:16px}
+.todo b{color:#d29922}
+footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(14,11,20,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9}
+.sticky .btn{margin:0;padding:12px 20px;font-size:16px}
+.sticky span{font-size:14px;color:var(--muted)}
+.sticky span b{color:var(--text);display:block;font-size:16px}
+@media(min-width:760px){body{padding-bottom:0}.sticky{display:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <p class="eyebrow">Design com IA · e-book + templates</p>
+  <h1>Entregue marca e landing page em 1 dia, com IA e método.</h1>
+  <p class="lead">O passo a passo que designers iniciantes e freelancers repetem a cada cliente: briefing, estratégia, logo, sistema visual, peças e landing page publicada.</p>
+  <a class="btn" href="#oferta" data-checkout>Quero o Marca em 1 Dia <small>R$ 97 · acesso imediato</small></a>
+  <div class="badges"><span>E-book em PDF + templates</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">O problema</p>
+    <h2>Você sabe desenhar. O que trava é o resto.</h2>
+    <ul class="list">
+      <li>Cada projeto vira uma maratona de semanas porque não existe um processo repetível.</li>
+      <li>Você cobra pouco, porque demora demais para entregar.</li>
+      <li>O cliente some no meio do caminho porque o briefing foi vago.</li>
+      <li>Você já tentou usar IA, mas as saídas saem genéricas e você não sabe como filtrar.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">A virada</p>
+    <h2>A IA sozinha não resolve. Um método com IA resolve.</h2>
+    <p>Ela gera rápido, mas <strong>quem decide o que presta é você</strong>. O Marca em 1 Dia é um processo em ordem fixa, com prompts prontos e critérios de pronto em cada etapa, para a IA trabalhar a seu favor e não por você.</p>
+    <p>É um processo para um dia de trabalho focado, de cerca de 8 horas, com o briefing do cliente já respondido. Na primeira vez você pode levar mais tempo. A velocidade vem da repetição.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">O método</p>
+    <h2>O dia em 6 etapas</h2>
+    <div class="steps">
+      <div class="step"><div class="h">Hora 1</div><div><h3>Briefing que a IA entende</h3><p>Transforme a conversa bagunçada em um briefing curto e aponte o que ficou vago.</p></div></div>
+      <div class="step"><div class="h">Hora 2</div><div><h3>Estratégia da marca</h3><p>Posicionamento, personalidade e tom de voz antes de desenhar qualquer coisa.</p></div></div>
+      <div class="step"><div class="h">Hora 3</div><div><h3>Nome, símbolo e logo</h3><p>Explore conceitos com a IA e refine no seu editor, com os cuidados de originalidade.</p></div></div>
+      <div class="step"><div class="h">Hora 4–5</div><div><h3>Sistema visual e peças</h3><p>Cores, tipografia, mini manual e seis peças de rede social da mesma família.</p></div></div>
+      <div class="step"><div class="h">Hora 6–7</div><div><h3>Landing: estrutura e copy</h3><p>A página inteira escrita e aprovada antes de existir qualquer layout.</p></div></div>
+      <div class="step"><div class="h">Hora 8</div><div><h3>Construir e publicar</h3><p>Da copy à página real, testada no celular e no ar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">O que você recebe</p>
+    <h2>Tudo para repetir o processo com o próximo cliente</h2>
+    <div class="card"><h3>E-book "Marca em 1 Dia" (PDF)</h3><p>10 capítulos com objetivo, passo a passo, prompt pronto e critério de pronto.</p></div>
+    <div class="card"><h3>Biblioteca de prompts</h3><p>Todos os prompts do método em um arquivo, prontos para copiar e colar.</p></div>
+    <div class="card"><h3>Briefing do cliente</h3><p>Formulário para mandar antes da primeira conversa.</p></div>
+    <div class="card"><h3>Modelo de proposta comercial</h3><p>Com escopo, rodadas de ajuste e um trecho sobre o uso transparente da IA.</p></div>
+    <div class="card"><h3>Checklist de entrega</h3><p>Para não esquecer nada entre a aprovação e o envio dos arquivos.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Por dentro</p>
+    <h2>Capítulos</h2>
+    <details><summary>0 · Antes de começar</summary><p>O que você precisa e como usar o método.</p></details>
+    <details><summary>1 · O método em 1 dia</summary><p>Cronograma hora a hora e a regra de ouro da ordem.</p></details>
+    <details><summary>2 · Briefing que a IA entende</summary><p>Resumo estruturado e perguntas para fechar o que ficou vago.</p></details>
+    <details><summary>3 · Estratégia da marca</summary><p>Três direções estratégicas e como escolher uma.</p></details>
+    <details><summary>4 · Nome, símbolo e logo</summary><p>Como filtrar conceitos e por que a imagem da IA não é o logo final.</p></details>
+    <details><summary>5 · Cores, tipografia e sistema visual</summary><p>Paleta, contraste, licença de fontes e mini manual.</p></details>
+    <details><summary>6 · Posts e peças de apoio</summary><p>Template, pautas e legendas no tom de voz da marca.</p></details>
+    <details><summary>7 · Landing page: estrutura e copy</summary><p>As oito seções e o prompt que não inventa prova.</p></details>
+    <details><summary>8 · Construir e publicar</summary><p>Ferramenta visual ou HTML gerado com IA, com revisão antes de ir ao ar.</p></details>
+    <details><summary>9 · Apresentar, cobrar e entregar</summary><p>Como mostrar o raciocínio, definir escopo e transparência com o cliente.</p></details>
+    <details><summary>10 · Erros comuns e checklist</summary><p>O que mais trava o dia e como evitar.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Quem escreveu</p>
+    <h2>Isaac Mendes</h2>
+    <p>Eu construo sites, identidades e agentes de IA sob medida, da ideia até a produção. O método deste e-book é o processo que eu uso no meu próprio trabalho.</p>
+    <div class="todo"><b>[REVISAR]</b> Ajuste a bio e escolha 3 trabalhos reais para mostrar aqui (com link para o portfólio). Sem depoimentos inventados: só coloque depoimentos reais depois das primeiras vendas.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Para quem é</p>
+    <h2>É para você se…</h2>
+    <ul class="list">
+      <li>É designer iniciante ou freelancer e quer um processo repetível.</li>
+      <li>Já usa (ou quer usar) IA, mas quer critério para filtrar o resultado.</li>
+      <li>Quer entregar mais rápido sem perder qualidade.</li>
+    </ul>
+    <h2 style="margin-top:36px">Não é para você se…</h2>
+    <ul class="list no">
+      <li>Espera um botão que faz tudo sem o seu olhar de design.</li>
+      <li>Procura promessa de ganhar dinheiro rápido. Eu não prometo resultado financeiro.</li>
+      <li>Quer um curso em vídeo. Este é um e-book com templates.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap">
+    <div class="offer">
+      <p class="eyebrow">Oferta de lançamento</p>
+      <p class="price-old" style="margin-top:10px">de R$ 197</p>
+      <div class="price"><small>12x ou</small> R$ 97</div>
+      <p>Pagamento único. Acesso imediato por e-mail.</p>
+      <ul class="list">
+        <li>E-book "Marca em 1 Dia" em PDF</li>
+        <li>Biblioteca de prompts</li>
+        <li>Briefing, proposta e checklist de entrega</li>
+        <li>Garantia de 7 dias</li>
+      </ul>
+      <a class="btn" href="#" data-checkout>Comprar agora pela Kiwify</a>
+      <p style="font-size:14px">Compra segura pela Kiwify · Pix, cartão e boleto</p>
+    </div>
+    <div class="todo"><b>[REVISAR]</b> Confirme o preço, o parcelamento mostrado ("12x") e cole o link do checkout na variável <code>CHECKOUT_URL</code> no final desta página.</div>
+    <h3 style="margin-top:36px">Garantia de 7 dias</h3>
+    <p>Se em até 7 dias você sentir que o e-book não serve para você, peça o reembolso pela Kiwify e devolvemos o valor integral. Sem perguntas.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Dúvidas</p>
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso saber design para usar?</summary><p>Sim, o método assume que você tem noções básicas de design e usa algum editor, como Figma, Illustrator ou Canva. A IA acelera o processo, mas não substitui o seu olhar.</p></details>
+    <details><summary>Qual IA eu preciso usar?</summary><p>Qualquer assistente de IA de texto serve. Os prompts foram escritos para funcionar com assistentes como o Claude.</p></details>
+    <details><summary>A IA faz o logo final?</summary><p>Não. O e-book ensina a usar a IA para explorar conceitos e a refinar o símbolo no seu editor, com os cuidados de originalidade e direitos.</p></details>
+    <details><summary>Realmente dá para entregar em 1 dia?</summary><p>O cronograma considera cerca de 8 horas de trabalho focado com o briefing respondido. Na primeira vez pode levar mais. O ganho vem de repetir o processo.</p></details>
+    <details><summary>Como recebo o material?</summary><p>Logo após a confirmação do pagamento, o acesso chega no seu e-mail pela Kiwify.</p></details>
+    <details><summary>Posso pedir reembolso?</summary><p>Sim, em até 7 dias após a compra, pela própria Kiwify.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center">
+    <h2>Seu próximo cliente pode receber a marca no mesmo dia.</h2>
+    <a class="btn" href="#oferta" data-checkout>Quero o Marca em 1 Dia <small>R$ 97 · garantia de 7 dias</small></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Isaac Mendes. Este produto não promete resultado financeiro: os resultados dependem da sua aplicação do método.<br>Contato: <span class="todo" style="padding:2px 8px;display:inline">[REVISAR e-mail/WhatsApp]</span></div>
+</footer>
+
+<div class="sticky"><span>Marca em 1 Dia<b>R$ 97</b></span><a class="btn" href="#oferta" data-checkout>Quero o meu</a></div>
+
+<script>
+// [REVISAR] Cole aqui o link do checkout da Kiwify.
+var CHECKOUT_URL = "";
+if (CHECKOUT_URL) document.querySelectorAll('[data-checkout]').forEach(function(a){ if(a.textContent.indexOf('Kiwify')>-1 || a.closest('.sticky')) a.href = CHECKOUT_URL; });
+</script>
+</body>
+</html>
