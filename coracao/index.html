@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Um pacote pra você</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #070507; }
+  body { font-family: ui-monospace, "Fira Code", Menlo, Consolas, monospace; color: #e9dde1; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #terminal {
+    position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center;
+    gap: 14px; width: min(88vw, 460px); margin: auto; font-size: clamp(.82rem, 3.6vw, 1rem); line-height: 1.5;
+  }
+  #terminal p { min-height: 1.5em; }
+  #l1 { color: #ff5c86; text-shadow: 0 0 10px #ff2d6488; }
+  #l2 b { color: #5dffa0; }
+  .botao {
+    align-self: flex-start; font: inherit; letter-spacing: .12em; color: #fff; background: #c21f47;
+    border: 1px solid #ff6b8e; border-radius: 4px; padding: 13px 22px; cursor: pointer; box-shadow: 0 0 24px #ff2d6488;
+  }
+  #decifrar { visibility: hidden; }
+  #rodape {
+    position: fixed; left: 0; right: 0; bottom: calc(6vh + env(safe-area-inset-bottom)); padding: 0 20px;
+    text-align: center; opacity: 0; visibility: hidden; transition: opacity 1.5s;
+  }
+  #rodape.on { opacity: 1; visibility: visible; }
+  #rodape p { font-size: 1.1rem; margin-bottom: 14px; text-shadow: 0 0 12px #ff2d64; }
+  #rodape a { color: #ffb3c6; font-size: .9rem; }
+</style>
+</head>
+<body>
+<canvas id="tela" aria-label="Coração formado pela frase eu te amo"></canvas>
+
+<div id="terminal">
+  <p id="l1"></p>
+  <p id="l2"></p>
+  <p id="l3"></p>
+  <button class="botao" id="decifrar">🔓 DESCRIPTOGRAFAR</button>
+</div>
+
+<div id="rodape">
+  <p id="final"></p>
+  <a href="../lirios/">tem mais uma coisa pra você →</a>
+</div>
+
+<script>
+// ===== PERSONALIZE AQUI =====
+const CONFIG = {
+  frase: "eu te amo",                    // o que forma o coração
+  nome: "meu amor",                      // nome ou apelido dela
+  final: "Feliz Natal, meu amor ❤"       // aparece embaixo do coração
+};
+// ============================
+
+const $ = id => document.getElementById(id);
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const espera = ms => new Promise(r => setTimeout(r, calmo ? 0 : ms));
+$("final").textContent = CONFIG.final;
+
+async function digita(el, texto) {
+  for (const letra of texto) { el.append(letra); await espera(28); }
+}
+(async () => {
+  await digita($("l1"), "[sistema] Iniciando coração.PROTOCOLO_v2...");
+  await digita($("l2"), "status: ");
+  await espera(400);
+  const ok = document.createElement("b"); ok.textContent = "PRONTO"; $("l2").append(ok);
+  await espera(300);
+  await digita($("l3"), "> 1 pacote criptografado encontrado para " + CONFIG.nome + ".");
+  $("decifrar").style.visibility = "visible";
+})();
+
+const tela = $("tela"), c = tela.getContext("2d");
+const CORES = ["#ff1f3d", "#ff3b30", "#ff4d79", "#ff7a45"];
+let W, H, R, fonte, pontos = [], sprites = [], comeco = null;
+
+// desenha cada cor uma vez só (com brilho) para a animação ficar leve no celular
+function criaSprite(cor) {
+  const s = document.createElement("canvas"), x = s.getContext("2d");
+  const fonteCss = `bold ${fonte}px ui-monospace, Menlo, Consolas, monospace`;
+  x.font = fonteCss;
+  const w = Math.ceil(x.measureText(CONFIG.frase).width) + 12, h = fonte + 12;
+  s.width = w * 2; s.height = h * 2; x.scale(2, 2);
+  x.font = fonteCss; x.textAlign = "center"; x.textBaseline = "middle";
+  x.shadowColor = cor; x.shadowBlur = 9; x.fillStyle = cor;
+  x.fillText(CONFIG.frase, w / 2, h / 2);
+  return { img: s, w, h };
+}
+
+const dentro = (x, y) => (x*x + y*y - 1) ** 3 - x*x * y*y*y <= 0;
+
+function monta() {
+  const r = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  tela.width = W * r; tela.height = H * r;
+  c.setTransform(r, 0, 0, r, 0, 0);
+  R = Math.min(W * .34, H * .29);
+  fonte = Math.max(7, R * .052);
+  sprites = CORES.map(criaSprite);
+
+  const novos = [];
+  const ponto = (x, y, z) => novos.push({
+    x, y, z, cor: y > .5 ? 3 : y < -.4 ? 2 : Math.random() < .5 ? 0 : 1,
+    de: [(Math.random() - .5) * W * 1.6, (Math.random() - .5) * H * 1.6], atraso: Math.random() * 1.3
+  });
+  // contorno bem marcado
+  for (let i = 0; i < 170; i++) {
+    const t = i / 170 * Math.PI * 2;
+    ponto(16 * Math.sin(t) ** 3 / 14, (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)) / 14 + .1, 0);
+  }
+  // recheio em linhas, como texto, com volume
+  for (let y = -.95; y <= 1.15; y += .075) {
+    for (let x = -1.1 + Math.random() * .2; x <= 1.1; x += .25) {
+      if (!dentro(x, y)) continue;
+      const fundo = Math.sqrt(Math.max(0, 1 - (x*x + y*y) / 1.7)) * .24;
+      ponto(x, y, (Math.random() - .5) * 2 * fundo);
+    }
+  }
+  pontos = novos;
+}
+
+const suave = v => 1 - Math.pow(1 - Math.max(0, Math.min(1, v)), 3);
+
+function desenhar(ms) {
+  c.clearRect(0, 0, W, H);
+  if (comeco !== null) {
+    const s = calmo ? 60 : (ms - comeco) / 1000;
+    const giro = calmo ? 0 : Math.sin(s * .7) * .22;
+    const fase = (s % 1.2) / 1.2;                        // batida dupla
+    const bate = calmo || s < 3 ? 1 : 1 + .06 * Math.exp(-((fase - .1) ** 2) / .003) + .04 * Math.exp(-((fase - .32) ** 2) / .003);
+    const cos = Math.cos(giro), sen = Math.sin(giro), cx = W / 2, cy = H * .45;
+
+    c.globalCompositeOperation = "lighter";
+    for (const p of pontos) {
+      const k = suave((s - p.atraso) / 1.8);
+      if (k <= 0) continue;
+      const x = p.x * cos + p.z * sen, z = p.z * cos - p.x * sen;
+      const persp = 3 / (3 - z);
+      const px = cx + p.de[0] * (1 - k) + x * R * bate * persp * k;
+      const py = cy + p.de[1] * (1 - k) - (p.y - .1) * R * bate * persp * k;
+      const sp = sprites[p.cor], w = sp.w * persp, h = sp.h * persp;
+      c.globalAlpha = k * Math.max(.3, Math.min(1, .75 + z * .9));
+      c.drawImage(sp.img, px - w / 2, py - h / 2, w, h);
+    }
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = "source-over";
+  }
+  requestAnimationFrame(desenhar);
+}
+
+addEventListener("resize", monta);
+monta();
+requestAnimationFrame(desenhar);
+
+$("decifrar").onclick = () => {
+  comeco = performance.now();
+  $("terminal").remove();
+  setTimeout(() => $("rodape").classList.add("on"), calmo ? 0 : 4000);
+};
+</script>
+</body>
+</html>
