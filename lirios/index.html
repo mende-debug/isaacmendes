@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lírios pra você</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(120% 90% at 50% 100%, #3a1d52 0%, #180d2b 50%, #08050f 100%);
+    color: #fdf3f8; font-family: "Cormorant Garamond", Georgia, serif; text-align: center;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .topo { position: fixed; top: 0; left: 0; right: 0; padding: calc(5vh + env(safe-area-inset-top)) 24px 0; pointer-events: none; }
+  h1 { font: 600 clamp(2.4rem, 9vw, 4.2rem)/1.15 "Dancing Script", cursive; text-shadow: 0 0 24px #ff8fc066; }
+  #recado { font-style: italic; font-size: clamp(1.15rem, 4.6vw, 1.6rem); margin: 10px auto 0; max-width: 30ch; line-height: 1.4; }
+  #contador { font-size: 1rem; opacity: .75; margin-top: 10px; letter-spacing: .04em; }
+  .some { opacity: 0; transform: translateY(12px); transition: opacity 1.4s ease, transform 1.4s ease; }
+  .aparece .some { opacity: 1; transform: none; }
+  .aparece #recado { transition-delay: 1s; }
+  .aparece #contador { opacity: .75; transition-delay: 2s; }
+  button {
+    font: 500 1.15rem "Cormorant Garamond", Georgia, serif; color: #2a0f2c; background: #ffd9e8;
+    border: 0; border-radius: 999px; padding: 13px 30px; cursor: pointer; box-shadow: 0 0 30px #ff8fc080;
+  }
+  #capa { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 22px; align-items: center; justify-content: center; padding: 24px; transition: opacity .8s; z-index: 2; }
+  #capa p { font-size: 1.4rem; font-style: italic; }
+  #capa.fora { opacity: 0; pointer-events: none; }
+  #abrirCarta { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); translate: -50% 0; white-space: nowrap; visibility: hidden; opacity: 0; transition: opacity 1s; }
+  #abrirCarta.on { visibility: visible; opacity: 1; }
+  dialog {
+    margin: auto; width: min(90vw, 440px); max-height: 80vh; border: 0; border-radius: 18px; padding: 34px 28px;
+    background: #fff8f1; color: #3b2233; font-size: 1.3rem; line-height: 1.55; box-shadow: 0 20px 60px #000a;
+  }
+  dialog::backdrop { background: #0a0510cc; }
+  dialog p { white-space: pre-line; margin-bottom: 18px; }
+  dialog .assina { font: 600 1.7rem "Dancing Script", cursive; margin-bottom: 22px; }
+  @media (prefers-reduced-motion: reduce) { .some { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="tela" aria-label="Buquê de lírios florescendo"></canvas>
+
+<div class="topo" id="topo">
+  <h1 class="some" id="titulo"></h1>
+  <p class="some" id="recado"></p>
+  <p class="some" id="contador"></p>
+</div>
+
+<div id="capa">
+  <p id="chamada"></p>
+  <button id="abrir">Abrir meu presente</button>
+</div>
+
+<button id="abrirCarta">Ler a cartinha 💌</button>
+<dialog id="carta">
+  <p id="textoCarta"></p>
+  <p class="assina" id="assinatura"></p>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+
+<script>
+// ===== PERSONALIZE AQUI =====
+const CONFIG = {
+  nome: "meu amor",
+  seuNome: "seu namorado",
+  inicio: "",   // data do começo do namoro, formato "AAAA-MM-DD" (vazio = não mostra)
+  chamada: "Fiz uma coisinha pra você 🌷",
+  recado: "Flores de verdade murcham. Essas aqui eu fiz pra durarem, igual ao que eu sinto por você.",
+  carta: "Oi, meu amor.\n\nEu queria te dar lírios que não acabassem nunca, então fiz esses.\n\nObrigado por cada risada, cada abraço e por ficar do meu lado. Escolheria você de novo, todas as vezes.\n\nTe amo."
+};
+// ============================
+
+const $ = id => document.getElementById(id);
+$("titulo").textContent = "Pra você, " + CONFIG.nome;
+$("recado").textContent = CONFIG.recado;
+$("chamada").textContent = CONFIG.chamada;
+$("textoCarta").textContent = CONFIG.carta;
+$("assinatura").textContent = "Com amor, " + CONFIG.seuNome;
+if (CONFIG.inicio) {
+  const [a, m, d] = CONFIG.inicio.split("-").map(Number);
+  const h = new Date();
+  const dias = Math.round((Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) - Date.UTC(a, m - 1, d)) / 864e5);
+  if (dias > 0) $("contador").textContent = `Há ${dias.toLocaleString("pt-BR")} dias escolhendo você`;
+}
+
+const tela = $("tela"), c = tela.getContext("2d");
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W, H, comeco = null;
+
+function ajustar() {
+  const r = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  tela.width = W * r; tela.height = H * r;
+  c.setTransform(r, 0, 0, r, 0, 0);
+}
+addEventListener("resize", ajustar); ajustar();
+
+const limita = v => Math.max(0, Math.min(1, v));
+const suave = v => 1 - Math.pow(1 - limita(v), 3);
+const mistura = (a, b, t) => a + (b - a) * t;
+
+const CORES = {
+  rosa:   { base: "#d6367a", meio: "#ff8fbc", ponta: "#fff0f6", pinta: "#9c1c52" },
+  branco: { base: "#b9d68a", meio: "#fff8ee", ponta: "#ffffff", pinta: "#d99a5b" }
+};
+// x: posição lateral | y: altura da flor | s: tamanho | atraso em segundos
+const FLORES = [
+  { x: -.27, y: .60, s: .80, atraso: .5, giro: -.35, cor: "branco" },
+  { x:  .28, y: .58, s: .82, atraso: .9, giro:  .30, cor: "branco" },
+  { x:  .02, y: .52, s: .95, atraso: .2, giro:  .05, cor: "rosa" },
+  { x: -.17, y: .72, s: .95, atraso: 1.3, giro: -.20, cor: "rosa" },
+  { x:  .19, y: .74, s: 1.0, atraso: 1.7, giro:  .22, cor: "rosa" },
+  { x:  .00, y: .68, s: .85, atraso: 2.1, giro: -.05, cor: "branco" }
+];
+
+// pontos de uma curva (haste)
+function bezier(t, p0, p1, p2) {
+  const u = 1 - t;
+  return [u*u*p0[0] + 2*u*t*p1[0] + t*t*p2[0], u*u*p0[1] + 2*u*t*p1[1] + t*t*p2[1]];
+}
+
+function folha(x, y, ang, comp, larg) {
+  c.save(); c.translate(x, y); c.rotate(ang);
+  const g = c.createLinearGradient(0, 0, comp, 0);
+  g.addColorStop(0, "#1f4a35"); g.addColorStop(1, "#6fae72");
+  c.fillStyle = g; c.beginPath(); c.moveTo(0, 0);
+  c.quadraticCurveTo(comp * .45, -larg, comp, larg * .25);
+  c.quadraticCurveTo(comp * .45, larg * .7, 0, 0);
+  c.fill(); c.restore();
+}
+
+function petala(ang, comp, larg, cor) {
+  c.save(); c.rotate(ang);
+  const g = c.createLinearGradient(0, 0, comp, 0);
+  g.addColorStop(0, cor.base); g.addColorStop(.45, cor.meio); g.addColorStop(1, cor.ponta);
+  c.fillStyle = g; c.strokeStyle = "#ffffff66"; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(0, 0);
+  c.bezierCurveTo(comp * .25, -larg, comp * .7, -larg * .9, comp, 0);
+  c.bezierCurveTo(comp * .7, larg * .9, comp * .25, larg, 0, 0);
+  c.fill(); c.stroke();
+  c.strokeStyle = cor.base; c.globalAlpha = .45; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(comp * .5, -larg * .08, comp * .86, 0); c.stroke();
+  c.globalAlpha = .7; c.fillStyle = cor.pinta;
+  for (let i = 0; i < 7; i++) {
+    c.beginPath();
+    c.arc(comp * (.22 + i * .05), Math.sin(i * 2.4) * larg * .28, comp * .01, 0, 7);
+    c.fill();
+  }
+  c.restore();
+}
+
+function lirio(x, y, R, abre, giro, cor) {
+  c.save(); c.translate(x, y); c.rotate(giro); c.scale(1, .86);
+  c.shadowColor = "#ff9ccb55"; c.shadowBlur = 18 * abre;
+  const comp = R * mistura(.45, 1, abre), larg = R * mistura(.13, .3, abre);
+  // 3 pétalas de trás, depois 3 da frente
+  for (const i of [0, 2, 4, 1, 3, 5]) {
+    const fechado = -Math.PI / 2 + (i - 2.5) * .07;
+    const aberto = -Math.PI / 2 + (i < 3 ? i : i - 6) * Math.PI / 3;
+    petala(mistura(fechado, aberto, abre), comp * (i % 2 ? .93 : 1), larg * (i % 2 ? 1.1 : .9), cor);
+  }
+  c.shadowBlur = 0;
+  const miolo = suave((abre - .45) / .55);
+  if (miolo > 0) {
+    for (let i = 0; i < 6; i++) {
+      const a = -Math.PI / 2 + (i - 2.5) * .36, l = R * .62 * miolo;
+      const px = Math.cos(a) * l, py = Math.sin(a) * l;
+      c.strokeStyle = "#e9f3c4"; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(px * .25, py * .8, px, py); c.stroke();
+      c.save(); c.translate(px, py); c.rotate(a);
+      c.fillStyle = "#c96a1e"; c.beginPath(); c.ellipse(0, 0, R * .02, R * .055, 0, 0, 7); c.fill();
+      c.restore();
+    }
+  }
+  c.restore();
+}
+
+const vagalumes = Array.from({ length: 45 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .5, f: Math.random() * 7 }));
+let coracoes = [];
+addEventListener("pointerdown", e => {
+  if (comeco === null || e.target.closest("button, dialog")) return;
+  for (let i = 0; i < 6; i++) coracoes.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.6, vy: -Math.random() * 1.8 - .6, v: 1 });
+});
+
+function desenhar(ms) {
+  const t = ms / 1000;
+  c.clearRect(0, 0, W, H);
+
+  for (const v of vagalumes) {
+    c.globalAlpha = .25 + .6 * Math.abs(Math.sin(t * .8 + v.f));
+    c.fillStyle = "#ffe7a8"; c.beginPath();
+    c.arc(v.x * W, ((v.y - t * .006) % 1 + 1) % 1 * H, v.r, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+
+  if (comeco !== null) {
+    const s = calmo ? 60 : (ms - comeco) / 1000;
+    const largura = Math.min(W, 620), R = Math.min(largura * .2, H * .12);
+    const pe = [W / 2, H + 10];
+    const flores = FLORES.map((f, i) => {
+      const cresce = suave((s - f.atraso) / 2.2);
+      const balanco = calmo ? 0 : Math.sin(t * .9 + i * 1.7) * 5;
+      const fim = [W / 2 + f.x * largura * 1.15 + balanco, H * f.y];
+      const meio = [W / 2 + f.x * largura * .2, H * (f.y + .12)];
+      return { ...f, i, cresce, fim, meio };
+    });
+
+    // hastes e folhas primeiro, flores por cima
+    for (const f of flores) {
+      if (f.cresce <= 0) continue;
+      c.strokeStyle = "#3f7d4e"; c.lineWidth = 4; c.lineCap = "round";
+      c.beginPath(); c.moveTo(...pe);
+      for (let k = 1; k <= 30; k++) c.lineTo(...bezier(f.cresce * k / 30, pe, f.meio, f.fim));
+      c.stroke();
+      if (f.cresce > .5) {
+        const p = bezier(.42, pe, f.meio, f.fim), lado = f.i % 2 ? 1 : -1;
+        folha(p[0], p[1], -Math.PI / 2 + lado * .75, R * 1.5 * suave((f.cresce - .5) * 2), R * .24);
+      }
+    }
+    for (const f of flores) {
+      if (f.cresce <= 0) continue;
+      const [x, y] = bezier(f.cresce, pe, f.meio, f.fim);
+      const abre = suave((s - f.atraso - 1.6) / 2.4);
+      lirio(x, y, R * f.s * mistura(.55, 1, f.cresce), abre, f.giro, CORES[f.cor]);
+    }
+  }
+
+  c.fillStyle = "#ff8fbc"; c.font = "18px serif";
+  for (const h of coracoes) {
+    h.x += h.vx; h.y += h.vy; h.v -= .012;
+    c.globalAlpha = limita(h.v); c.fillText("♥", h.x - 6, h.y);
+  }
+  c.globalAlpha = 1;
+  coracoes = coracoes.filter(h => h.v > 0);
+  requestAnimationFrame(desenhar);
+}
+requestAnimationFrame(desenhar);
+
+$("abrir").onclick = () => {
+  comeco = performance.now();
+  $("capa").classList.add("fora");
+  $("capa").inert = true;
+  setTimeout(() => $("topo").classList.add("aparece"), calmo ? 0 : 3200);
+  setTimeout(() => $("abrirCarta").classList.add("on"), calmo ? 0 : 6000);
+};
+$("abrirCarta").onclick = () => $("carta").showModal();
+</script>
+</body>
+</html>
